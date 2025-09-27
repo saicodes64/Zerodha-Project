@@ -16,8 +16,10 @@ const Menu = () => {
   const handleLogout = async () => {
     try {
       const result = await axios.post('http://localhost:3000/logout', {}, { withCredentials: true });
-      console.log(result.data);
-      navigate('/authpage');
+    
+      if(result.data.success){
+        navigate('/login');
+      }
     } catch (err) {
       console.error("Logout failed", err);
     }

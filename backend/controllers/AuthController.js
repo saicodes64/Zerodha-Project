@@ -44,7 +44,7 @@ module.exports.Login = async (req, res, next) => {
      res.cookie("token", token, {
       sameSite: 'lax',
       withCredentials: true,
-      expires: new Date(new Date().getTime() + 100 * 1000),
+      expires: new Date(new Date().getTime() + 60 * 60 * 1000), 
       httpOnly: true,
     });
      res.status(200).json({ message: "User logged in successfully", success: true });

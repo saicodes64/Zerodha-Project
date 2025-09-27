@@ -95,8 +95,8 @@ app.post('/newOrder', async(req,res)=>{
 })
 
 app.post('/logout', (req, res) => {
-  res.clearCookie('token', { httpOnly: true, secure: true });
-  res.status(200).json({ message: "Logged out successfully" });
+  res.clearCookie('token', { httpOnly: true});
+  res.status(200).json({ message: "Logged out successfully", success: true });
 });
 
 app.get('/protected', isLoggedIn, (req, res) => {
