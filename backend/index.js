@@ -9,7 +9,7 @@ const { OrdersModel } = require('./model/OrdersModel')
 const isLoggedIn = require('./middlewares/isLoggedIn')
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    // origin: "http://localhost:5173",
     methods: ["GET", "POST", "PUT", "DELETE"],
     credentials: true,
   })
@@ -17,6 +17,7 @@ app.use(
 const authRoute = require('./routes/AuthRoute')
 const bodyParser = require("body-parser");
 const cookieParser = require('cookie-parser');
+const axios = require('axios');
 const {MONGO_URL, PORT} = process.env
 app.use(express.json());
 app.use('/', authRoute);
@@ -29,50 +30,6 @@ mongoose
   .then(() => console.log("MongoDB is  connected successfully"))
   .catch((err) => console.error(err));
 
-
-
-
-// temp for adding the data into the db
-// app.get('/addholdings', async(req,res) => {
-//   let tempHoldings = [
-//     {
-//       product: "CNC",
-//       name: "EVEREADY",
-//       qty: 2,
-//       avg: 316.27,
-//       price: 312.35,
-//       net: "+0.58%",
-//       day: "-1.24%",
-//       isLoss: true,
-//     },
-//     {
-//       product: "CNC",
-//       name: "JUBLFOOD",
-//       qty: 1,
-//       avg: 3124.75,
-//       price: 3082.65,
-//       net: "+10.04%",
-//       day: "-1.35%",
-//       isLoss: true,
-//     },
-//   ];
-
-// tempHoldings.forEach((it) => {
-//   let newHolding = new PositionModel({
-//     product: it.product,
-//       name: it.name,
-//       qty: it.qty,
-//       avg: it.avg,
-//       price: it.price,
-//       net: it.net,
-//       day: it.day,
-//       isLoss: it.isLoss,
-//   })
-
-//   newHolding.save();
-// });
-//  res.send("Done!")
-// })
 
 app.get('/allHoldings', async(req,res)=>{
   let allHoldings = await HoldingsModel.find({});
@@ -99,9 +56,38 @@ app.post('/logout', (req, res) => {
   res.status(200).json({ message: "Logged out successfully", success: true });
 });
 
-app.get('/protected', isLoggedIn, (req, res) => {
+app.get('/protected', isLoggedIn, async(req, res) => {
   res.json({ message: 'Welcome to the protected page' });
 })
+
+app.post('/intraday/:symbol', async (req, res) => {
+  try {
+    const { symbol } = req.params;
+
+    const result = await axios.get(
+      `https://www.alphavantage.co/query`,
+      {
+        params: {
+          function: "TIME_SERIES_DAILY",
+          symbol,
+          apikey: process.env.API_KEY
+        }
+      }
+    );
+
+    const timeSeries = result.data["Time Series (Daily)"];
+    const dates = Object.keys(timeSeries);
+    const latestDate = dates[0];
+    const latestData = timeSeries[latestDate];
+    // console.log("Latest Trading Day:", latestDate, latestData);
+  
+    res.json({ date: latestDate, data: latestData });
+
+  } catch (error) {
+    console.error("Error fetching intraday data:", error.message);
+    res.status(500).json({ error: "Failed to fetch data" });
+  }
+});
 
 app.listen(PORT, () => {
   console.log(`http://localhost:${PORT}`);

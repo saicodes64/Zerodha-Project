@@ -31,6 +31,11 @@ const Menu = () => {
       <div className="menus">
         <ul>
           <li>
+            <Link to="intraday" style={{ textDecoration: "none" }} onClick={() => handleMenuClick(0)}>
+              <p className={selectedMenu === 6 ? activeMenuClass : menuClass}>Intraday</p>
+            </Link>
+          </li>
+          <li>
             <Link to="" style={{ textDecoration: "none" }} onClick={() => handleMenuClick(0)}>
               <p className={selectedMenu === 0 ? activeMenuClass : menuClass}>Dashboard</p>
             </Link>

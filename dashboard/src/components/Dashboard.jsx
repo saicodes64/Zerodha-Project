@@ -8,6 +8,7 @@ import Orders from "./Orders";
 import Positions from "./Positions";
 import Summary from "./Summary";
 import WatchList from "./WatchList";
+import Intraday from "./Intraday";
 
 const Dashboard = () => {
   return (
@@ -18,6 +19,7 @@ const Dashboard = () => {
         <Routes>
   <Route path="" element={<Summary />} />       {/* /home */}
   <Route path="orders" element={<Orders />} />  {/* /home/orders */}
+  <Route path="intraday" element={<Intraday />} />
   <Route path="holdings" element={<Holdings />} />
   <Route path="positions" element={<Positions />} />
   <Route path="funds" element={<Funds />} />
