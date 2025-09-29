@@ -6,10 +6,11 @@ const mongoose = require("mongoose")
 const { HoldingsModel } = require('./model/HoldingsModel')
 const { PositionModel} = require("./model/PositionModel")
 const { OrdersModel } = require('./model/OrdersModel')
+const { StockController } = require('./controllers/StockController');
 const isLoggedIn = require('./middlewares/isLoggedIn')
 app.use(
   cors({
-    // origin: "http://localhost:5173",
+    origin: "http://localhost:5173",
     methods: ["GET", "POST", "PUT", "DELETE"],
     credentials: true,
   })
@@ -60,34 +61,7 @@ app.get('/protected', isLoggedIn, async(req, res) => {
   res.json({ message: 'Welcome to the protected page' });
 })
 
-app.post('/intraday/:symbol', async (req, res) => {
-  try {
-    const { symbol } = req.params;
-
-    const result = await axios.get(
-      `https://www.alphavantage.co/query`,
-      {
-        params: {
-          function: "TIME_SERIES_DAILY",
-          symbol,
-          apikey: process.env.API_KEY
-        }
-      }
-    );
-
-    const timeSeries = result.data["Time Series (Daily)"];
-    const dates = Object.keys(timeSeries);
-    const latestDate = dates[0];
-    const latestData = timeSeries[latestDate];
-    // console.log("Latest Trading Day:", latestDate, latestData);
-  
-    res.json({ date: latestDate, data: latestData });
-
-  } catch (error) {
-    console.error("Error fetching intraday data:", error.message);
-    res.status(500).json({ error: "Failed to fetch data" });
-  }
-});
+app.post('/intraday/:symbol', StockController);
 
 app.listen(PORT, () => {
   console.log(`http://localhost:${PORT}`);
