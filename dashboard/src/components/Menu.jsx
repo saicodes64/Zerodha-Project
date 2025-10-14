@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import axios from "axios";
+import axiosInstance from "../utils/axiosInstance";
 
 const Menu = () => {
   const navigate = useNavigate();
@@ -15,7 +15,7 @@ const Menu = () => {
 
   const handleLogout = async () => {
     try {
-      const result = await axios.post('http://localhost:3000/logout', {}, { withCredentials: true });
+      const result = await axiosInstance.post('/logout', {});
     
       if(result.data.success){
         navigate('/login');

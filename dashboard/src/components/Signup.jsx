@@ -3,6 +3,7 @@ import { useNavigate, Link } from "react-router-dom";
 import axios from "axios";
 import { ToastContainer } from "react-toastify";
 import { handleSuccess, handleError } from "../utils/utils";
+import axiosInstance from "../utils/axiosInstance";
 
 export default function Signup() {
   const [formData, setFormData] = useState({ email: "", username: "", password: "" });
@@ -17,10 +18,7 @@ export default function Signup() {
     if (!email || !username || !password) return handleError("All fields are required!");
 
     try {
-      const res = await axios.post("http://localhost:3000/signup", formData, {
-        withCredentials: true,
-      });
-      console.log("Signup Success:", res.data);
+      const res = await axiosInstance.post("/signup", formData);
       handleSuccess("Account created successfully!");
       navigate("/login");
     } catch (err) {

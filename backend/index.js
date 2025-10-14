@@ -30,12 +30,12 @@ mongoose
   .then(() => console.log('MongoDB is  connected successfully'))
   .catch((err) => console.error(err));
 
-app.get('/allHoldings', async (req, res) => {
+app.get('/allHoldings', isLoggedIn, async (req, res) => {
   let allHoldings = await HoldingsModel.find({});
   res.json(allHoldings);
 });
 
-app.get('/allPositions', async (req, res) => {
+app.get('/allPositions', isLoggedIn, async (req, res) => {
   let allPositions = await PositionModel.find({});
   res.json(allPositions);
 });

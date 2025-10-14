@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import axios from "axios";
+import axiosInstance from "../utils/axiosInstance";
 import { ToastContainer } from "react-toastify";
 import { handleSuccess, handleError } from "../utils/utils";
 
@@ -17,9 +17,7 @@ export default function Login() {
     if (!email || !password) return handleError("All fields are required!");
 
     try {
-          const res = await axios.post("http://localhost:3000/login", formData, {
-            withCredentials: true});
-          console.log("Login Success:", res.data);
+          const res = await axiosInstance.post("/login", formData);
           handleSuccess("Logged in successfully");
           
           if (res.data.success) {

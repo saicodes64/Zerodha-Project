@@ -1,6 +1,6 @@
 import React,{useState, useEffect} from "react";
 // import {holdings} from  "../data/data";
-import axios from "axios"
+import axiosInstance from "../utils/axiosInstance";
 import { VerticalChart } from "./VerticalChart";
 
 
@@ -9,7 +9,7 @@ const Holdings = () => {
   const [allHoldings, setAllHoldings] = useState([]);
   
   useEffect(() => {
-    axios.get("http://localhost:3000/allHoldings")
+    axiosInstance.get("/allHoldings")
     .then((res) => {
       setAllHoldings(res.data);
     })
